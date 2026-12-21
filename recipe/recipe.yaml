@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "26.10.1"
+  version: "26.12.0"
 
 package:
   name: conda-libmamba-solver
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://github.com/conda/conda-libmamba-solver/archive/${{ version }}.tar.gz
-  sha256: 7cf8b8aa80316147ccc9ff1d512e5620ce4bf6ed1a3bb69f3d7da644708213cc
+  sha256: 118aff2d6c675e924d302a548a606141909b0e0a642d784721372bfebeb8eb16
   target_directory: src/
 
 build:
@@ -43,7 +43,9 @@ tests:
       imports:
         - conda_libmamba_solver
       pip_check: false
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - python ${{ python_min }}.*
